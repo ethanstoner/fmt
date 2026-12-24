@@ -747,6 +747,7 @@ TEST(chrono_test, invalid_colons) {
 }
 
 TEST(chrono_test, negative_durations) {
+  EXPECT_EQ(fmt::format("{:%r}", std::chrono::seconds(-3661)), "-01:01:01 AM");
   EXPECT_EQ(fmt::format("{:%Q}", std::chrono::seconds(-12345)), "-12345");
   EXPECT_EQ(fmt::format("{:%H:%M:%S}", std::chrono::seconds(-12345)),
             "-03:25:45");

@@ -1806,6 +1806,7 @@ struct duration_formatter {
 
   void on_12_hour_time() {
     if (write_if_nonfinite()) return;
+    write_sign();
     format_tm(time(), &tm_writer_type::on_12_hour_time);
   }
 
